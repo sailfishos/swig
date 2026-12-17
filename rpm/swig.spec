@@ -1,14 +1,15 @@
 Name:       swig
 Summary:    Connects C/C++/Objective C to some high-level programming languages
-Version:    4.0.1
+Version:    4.5.1
 Release:    1
 License:    GPLv3
 URL:        http://swig.sourceforge.net
 Source0:    http://download.sourceforge.net/swig/swig-%{version}.tar.gz
 Source1:    swig-rpmlintrc
-BuildRequires:  pkgconfig(libpcre)
+BuildRequires:  pkgconfig(libpcre2-32)
 BuildRequires:  perl
 BuildRequires:  automake
+BuildRequires:  bison
 BuildRequires:  python3-devel
 BuildRequires:  fdupes
 BuildRequires:  byacc
@@ -39,6 +40,5 @@ make %{?_smp_mflags}
 %fdupes  %{buildroot}/%{_datadir}/swig/
 
 %files
-%defattr(-,root,root,-)
 %{_bindir}/*
 %{_datadir}/swig
